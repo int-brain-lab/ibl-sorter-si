@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "ibl-sorter-si"
+version = "0.1.0"
+description = "KS4 spike-sorting pipeline for IBL using SpikeInterface"
+requires-python = ">=3.10"
+
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.12.0",
+    "pandas==2.3.3",
+    "matplotlib==3.10.7",
+    "kilosort==4.0.21",
+    "mtscomp==1.0.2",
+    "ibllib==3.4.1",
+    "iblatlas==0.10.0",
+    "ONE-api==3.4.1",
+    "phylib==2.6.3",
+    "probeinterface==0.3.2",
+    "neo==0.14.4",
+    "spikeinterface @ git+https://github.com/int-brain-lab/spikeinterface.git@olive-saturation-with-cbin-fix",
+    "iblapps @ git+https://github.com/int-brain-lab/iblapps.git@fb14ff01a77472a4332926be91f5250eb45e56bf",
+    "PyQt5==5.15.11",
+    "pyqtgraph==0.13.7",
+]
+
+[tool.setuptools]
+# Flat layout: each .py file at the repo root is a top-level module.
+py-modules = [
+    "ks4_cbin_saturation_pipeline",
+    "ks4_cbin_utils",
+    "utils",
+    "batch_run_pipeline",
+]

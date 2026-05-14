@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Test fixture binary data (large, generated locally)
+tests/fixtures/**/*.cbin
+tests/fixtures/**/*.ch
+tests/fixtures/**/*.meta
+tests/fixtures/**/*.pqt
