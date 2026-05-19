@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=68.0"]
-build-backend = "setuptools.backends._legacy:_Backend"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "ibl-sorter-si"
@@ -21,17 +21,73 @@ dependencies = [
     "phylib",
     "probeinterface",
     "neo",
-    "spikeinterface @ git+https://github.com/int-brain-lab/spikeinterface.git@olive-saturation-with-cbin-fix",
-    "iblapps @ git+https://github.com/int-brain-lab/iblapps.git@fb14ff01a77472a4332926be91f5250eb45e56bf",
+    "spikeinterface @ git+https://github.com/int-brain-lab/spikeinterface.git@olive-saturation-with-cbin-fix",  #FIXME
+    "iblapps @ git+https://github.com/int-brain-lab/iblapps.git@fb14ff01a77472a4332926be91f5250eb45e56bf",  #FIXME
     "PyQt5",
     "pyqtgraph",
 ]
 
-[tool.setuptools]
-# Flat layout: each .py file at the repo root is a top-level module.
-py-modules = [
-    "ks4_cbin_saturation_pipeline",
-    "ks4_cbin_utils",
-    "utils",
-    "batch_run_pipeline",
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.hatch.metadata]
+allow-direct-references = true  # TODO: remove once iblapps/spikeinterface have stabilized
+
+[tool.ruff]
+exclude   = ["dist", "venv", ".venv"]
+line-length   = 130
+indent-width  = 4
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "A",    # flake8-builtins
+    "B",    # flake8-bugbear
+    "E",    # pycodestyle Error
+    "F",    # Pyflakes
+    "I",    # isort
+    "ICN",  # flake8-import-conventions
+    "LOG",  # flake8-logging
+    "N",    # pep8-naming
+    "PIE",  # flake8-pie
+    "PL",   # pylint
+    "SIM",  # flake8-simplify
+    "TID",  # flake8-tidy-imports
+    "UP",   # pyupgrade
+    "W",    # pycodestyle Warning
+    "D",    # pydocstyle
+]
+ignore = [
+    "D100",    # Missing docstring in public module
+    "D101",    # Missing docstring in public class
+    "D102",    # Missing docstring in public method
+    "D103",    # Missing docstring in public function
+    "D104",    # Missing docstring in public package
+    "D205",    # 1 blank line required between summary line and description
+    "D400",    # First line should end with a period
+    "D401",    # First line of docstring should be in imperative mood
+    "PLR0912", # Too many branches
+    "PLR0913", # Too many arguments
+    "PLR0915", # Too many statements
+    "PLR2004", # Magic value used in comparison
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.isort]
+known-first-party = ["ibl*", "one*"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.hatch.build.targets.wheel]
+include = [
+    "ks4_cbin_saturation_pipeline.py",
+    "ks4_cbin_utils.py",
+    "utils.py",
+    "batch_run_pipeline.py",
 ]
