@@ -1,7 +1,7 @@
 import logging
 from pathlib import Path
 
-from spikeinterface.extractors import read_cbin_ibl, read_spikeglx
+from spikeinterface.extractors import SpikeGLXRecordingExtractor, read_cbin_ibl, read_spikeglx
 
 logger = logging.getLogger(__name__)
 
@@ -99,7 +99,9 @@ def load_recordings_cbin(sess: dict) -> dict:
                 stream_name='ap',
             )
         else:
-            rec = read_spikeglx(folder_path=p['rec_folder'], stream_name='ap')
+            stream_names, _ = SpikeGLXRecordingExtractor.get_streams(folder_path=p['rec_folder'])
+            ap_stream = next(s for s in stream_names if s.endswith('.ap'))
+            rec = read_spikeglx(folder_path=p['rec_folder'], stream_name=ap_stream)
         sess['recordings'][probe] = rec
 
     return sess
