@@ -1,22 +1,24 @@
-from pathlib import Path
 import logging
-from one.api import ONE
-from brainbox.io.one import SpikeSortingLoader
-import numpy as np
 import shutil
+from pathlib import Path
+
+import numpy as np
 import spikeglx
+from brainbox.io.one import SpikeSortingLoader
+
+from one.api import ONE
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s')
 
 one = ONE()
 
 pids = [
-   '1a276285-8b0e-4cc9-9f0a-a3a002978724',  # Benchmark PIDS start
-   'd05899aa-7df1-4143-bdbc-3cab0b13ae4a',  # NP2.4 start probe00abcd a133a416-bb0a-406a-9a30-97516dd5d8cd KM_043/2025-04-17/001
+    '1a276285-8b0e-4cc9-9f0a-a3a002978724',  # Benchmark PIDS start
+    'd05899aa-7df1-4143-bdbc-3cab0b13ae4a',  # NP2.4 start probe00abcd a133a416-bb0a-406a-9a30-97516dd5d8cd KM_043/2025-04-17/001
 ]
 
 BATCHSIZE = 60000
-OUT_PATH = Path(".")
+OUT_PATH = Path('.')
 TIME_SEL = [500, 1100]  # extracts 20 mins between 500 and 1700 seconds
 
 
@@ -62,7 +64,6 @@ def write_subset(sr, out_file, compress=True):
     if compress:
         sr_out = spikeglx.Reader(out_file)
         sr_out.compress_file(keep_original=False)
-
 
 
 for pid in pids:

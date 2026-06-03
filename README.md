@@ -55,6 +55,33 @@ sess = run_pipeline(
 
 The `--start-from auto` mode (default) detects which stages have completed outputs on disk and resumes from the first missing one.
 
+## Linting
+
+Install dev dependencies and run ruff:
+
+```bash
+uv sync --group dev
+ruff check .       # lint
+ruff format .      # format
+```
+
+## Versioning
+
+The version is defined in `pyproject.toml` under `[project] version`. To release a new version:
+
+1. Bump the version in `pyproject.toml`:
+   ```toml
+   version = "X.Y.Z"
+   ```
+2. Commit and tag:
+   ```bash
+   git commit -m "Release vX.Y.Z"
+   git tag vX.Y.Z
+   git push origin main --tags
+   ```
+
+This project follows [semantic versioning](https://semver.org): `MAJOR.MINOR.PATCH`.
+
 ## Tests
 
 Integration tests live in `tests/test_pipeline.py`. They run the full pipeline on fixture datasets.
